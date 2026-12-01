@@ -1,7 +1,9 @@
 <figure style="text-align: {{.Get `align`}}; margin: auto">
-  <img style="margin-bottom: 1em; max-height: 350px" src="/img/{{.Get `url`}}"/>
+  <img style="margin-bottom: 1em; max-height: 350px" src="/img/{{.Get `url`}}" alt="{{ .Get `caption` | default `` }}"/>
   <div class="caption">
-    {{.Get `caption`}}<br />
-    <a href="{{.Get `refUrl`}}">Credit&nbsp;{{.Get `ref`}}</a>
+    {{- .Get `caption` -}}
+    {{- with .Get `ref` }}<br />
+    <span data-pagefind-ignore>{{ with $.Get `refUrl` }}<a href="{{ . }}">Credit&nbsp;{{ $.Get `ref` }}</a>{{ else }}Credit&nbsp;{{ $.Get `ref` }}{{ end }}</span>
+    {{- end }}
   </div>
 </figure>

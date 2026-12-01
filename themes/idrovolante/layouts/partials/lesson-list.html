@@ -1,0 +1,10 @@
+{{- /* Elenco compatto di lezioni. Contesto: slice di pagine. */ -}}
+<ul class="lesson-list">
+	{{- range sort . "Title" }}
+	{{- $info := partial "lesson-info.html" . }}
+	<li>
+		<a href="{{ .RelPermalink }}">{{ .Title }}</a>
+		{{- if $info.semplificata }} <span class="label label--alt">A1–A2</span>{{ end }}
+	</li>
+	{{- end }}
+</ul>

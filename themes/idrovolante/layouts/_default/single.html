@@ -1,0 +1,30 @@
+{{ define "main" }}
+{{- $info := partial "lesson-info.html" . -}}
+<article class="lesson" data-pagefind-body>
+	<header class="lesson__header">
+		{{- if or $info.classi $info.semplificata }}
+		<p class="labels" data-pagefind-ignore>
+			{{- range $info.classi }}<span class="label">Classe {{ lower . }}</span>{{ end -}}
+			{{- if $info.semplificata }}<span class="label label--alt">Testo semplificato A1–A2</span>{{ end -}}
+		</p>
+		{{- end }}
+		<h1 class="lesson__title" data-pagefind-meta="title">{{ .Title }}</h1>
+	</header>
+
+	{{- /* filtri per la ricerca (Pagefind) */ -}}
+	{{- range $info.classi }}<span data-pagefind-filter="Classe:{{ . }}"></span>{{ end -}}
+	{{- range $info.argomenti }}<span data-pagefind-filter="Argomento:{{ . }}"></span>{{ end -}}
+	{{- if $info.semplificata }}<span data-pagefind-filter="Versione:Testo semplificato (A1–A2)"></span>{{ end }}
+
+	{{- if and (.Param "toc") (gt (len .Fragments.Headings) 0) (strings.Contains .TableOfContents "<li>") }}
+	<details class="toc" data-pagefind-ignore>
+		<summary>Indice</summary>
+		{{ .TableOfContents }}
+	</details>
+	{{- end }}
+
+	<div class="content">
+		{{ .Content }}
+	</div>
+</article>
+{{ end }}

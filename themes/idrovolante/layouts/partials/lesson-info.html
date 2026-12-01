@@ -1,0 +1,17 @@
+{{- /*
+  Ricava dalle categorie del front matter le classi e la versione di una lezione.
+  "classi prime" -> "Prima", ...; "testo semplificato" (o file *--A1A2) -> semplificata.
+  Restituisce dict: classi (slice), semplificata (bool), argomenti (slice, dai tag).
+*/ -}}
+{{- $nomi := dict "classi prime" "Prima" "classi seconde" "Seconda" "classi terze" "Terza" -}}
+{{- $classi := slice -}}
+{{- $semplificata := false -}}
+{{- range .Params.categories -}}
+  {{- $c := lower . -}}
+  {{- with index $nomi $c }}{{ $classi = $classi | append . }}{{ end -}}
+  {{- if eq $c "testo semplificato" }}{{ $semplificata = true }}{{ end -}}
+{{- end -}}
+{{- with .File }}{{ if strings.HasSuffix .ContentBaseName "--A1A2" }}{{ $semplificata = true }}{{ end }}{{ end -}}
+{{- $argomenti := slice -}}
+{{- range .Params.tags }}{{ $argomenti = $argomenti | append (strings.FirstUpper .) }}{{ end -}}
+{{- return dict "classi" $classi "semplificata" $semplificata "argomenti" $argomenti -}}

@@ -37,6 +37,7 @@ REMOTE_ROOT = "/www.idrovolante.org"
 KEYCHAIN_SERVICE = "idrovolante-ftp"
 PROTECTED = ("pdf/",)          # mai cancellati dal server
 IGNORED_NAMES = {".DS_Store"}
+PAGEFIND = "pagefind@1.5.2"     # versione fissa di Pagefind (ricerca del sito)
 
 ROOT = Path(__file__).resolve().parent
 PUBLIC = ROOT / "public"
@@ -179,8 +180,15 @@ GROUPS = [
     ("Audio", lambda p: p.startswith("audio/")),
     ("PDF", lambda p: p.startswith("pdf/")),
     ("CSS e JavaScript", lambda p: p.startswith(("css/", "js/"))),
+    ("Indice di ricerca", lambda p: p.startswith("pagefind/")),
     ("Altro", lambda p: True),
 ]
+
+# gruppi mostrati solo come conteggio (con -v si vede l'elenco completo)
+COLLAPSED = {
+    "Pagine di elenco": "home, feed, sitemap ed elenchi generati da Hugo",
+    "Indice di ricerca": "file generati da Pagefind",
+}
 
 
 def group_of(path):
@@ -213,10 +221,17 @@ def print_summary(local, new, changed, removed, manifest, verbose):
         size = sum(local[p]["size"] for s, p in items if s != "-")
         head = "  ".join(f"{s}{n}" for s, n in counts.items() if n)
         print(f"\n{g}: {head}" + (f"   ({human(size)})" if size else ""))
-        if g == "Pagine di elenco" and not verbose:
-            print("   home, feed, sitemap, elenchi di tag e categorie (-v per l'elenco)")
-            # le rimozioni si mostrano sempre
-            items = [(s, p) for s, p in items if s == "-"]
+        if g in COLLAPSED and not verbose:
+            print(f"   {COLLAPSED[g]} (-v per l'elenco)")
+            # le rimozioni si riassumono per cartella
+            folders = {}
+            for s, p in items:
+                if s == "-":
+                    key = p.split("/")[0] + "/" if "/" in p else p
+                    folders[key] = folders.get(key, 0) + 1
+            for key, n in folders.items():
+                print(f"   - {key}" + (f"  ({n} file)" if n > 1 else ""))
+            continue
         limit = None if verbose else 12
         shown = items if limit is None else items[:limit]
         for s, p in shown:
@@ -260,6 +275,10 @@ def build():
     proc = subprocess.run(["hugo", "--cleanDestinationDir", "--quiet"], cwd=ROOT)
     if proc.returncode != 0:
         die("Build di Hugo non riuscita: nessun file è stato caricato.")
+    print("==> Indice di ricerca (Pagefind)")
+    proc = subprocess.run(["npx", "-y", PAGEFIND, "--site", "public", "--silent"], cwd=ROOT)
+    if proc.returncode != 0:
+        die("Creazione dell'indice di ricerca non riuscita: nessun file è stato caricato.")
 
 
 def deploy(args):

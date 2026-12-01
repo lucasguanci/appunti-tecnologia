@@ -1,0 +1,50 @@
+{{ define "main" }}
+<section class="intro">
+	<h1 class="intro__title">{{ site.Title }}</h1>
+	<p class="intro__text">{{ site.Params.logo.subtitle | default site.Params.description }}</p>
+</section>
+
+{{ partial "search.html" . }}
+
+{{- $lezioni := where site.RegularPages "Section" "in" site.Params.mainSections }}
+<section id="lezioni" class="lessons" aria-label="Lezioni per classe">
+	{{- $gruppi := slice
+		(dict "titolo" "Classi prime" "classe" "Prima")
+		(dict "titolo" "Classi seconde" "classe" "Seconda")
+		(dict "titolo" "Classi terze" "classe" "Terza") }}
+	{{- range $gruppi }}
+		{{- $titolo := .titolo }}
+		{{- $classe := .classe }}
+		{{- $pagine := slice }}
+		{{- range $lezioni }}
+			{{- $info := partial "lesson-info.html" . }}
+			{{- if and (in $info.classi $classe) (not $info.semplificata) }}
+				{{- $pagine = $pagine | append . }}
+			{{- end }}
+		{{- end }}
+		{{- with $pagine }}
+	<h2>{{ $titolo }}</h2>
+	{{ partial "lesson-list.html" . }}
+		{{- end }}
+	{{- end }}
+
+	{{- $semplificate := slice }}
+	{{- $altre := slice }}
+	{{- range $lezioni }}
+		{{- $info := partial "lesson-info.html" . }}
+		{{- if $info.semplificata }}
+			{{- $semplificate = $semplificate | append . }}
+		{{- else if not $info.classi }}
+			{{- $altre = $altre | append . }}
+		{{- end }}
+	{{- end }}
+	{{- with $semplificate }}
+	<h2>Testi semplificati (A1–A2)</h2>
+	{{ partial "lesson-list.html" . }}
+	{{- end }}
+	{{- with $altre }}
+	<h2>Altre lezioni</h2>
+	{{ partial "lesson-list.html" . }}
+	{{- end }}
+</section>
+{{ end }}

@@ -1,0 +1,23 @@
+{{- /* Ricerca con filtri: Pagefind (indice creato dopo la build, vedi README). */ -}}
+<section id="cerca" class="search" aria-label="Cerca nelle lezioni">
+	<div id="pagefind"></div>
+	<p class="search__fallback" hidden>
+		La ricerca non è disponibile in questa anteprima: l'indice si crea con
+		<code>npx pagefind --site public</code> dopo la build (lo fa già <code>deploy.sh</code>).
+	</p>
+</section>
+<link rel="stylesheet" href="{{ "pagefind/pagefind-ui.css" | relURL }}">
+<script src="{{ "pagefind/pagefind-ui.js" | relURL }}"
+	onerror="document.querySelector('.search__fallback').hidden = false"></script>
+<script>
+	window.addEventListener("DOMContentLoaded", function () {
+		if (typeof PagefindUI === "undefined") return;
+		new PagefindUI({
+			element: "#pagefind",
+			showSubResults: true,
+			showImages: false,
+			openFilters: ["Classe"],
+			translations: { placeholder: "Cerca nelle lezioni…", clear_search: "Cancella" }
+		});
+	});
+</script>
