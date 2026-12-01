@@ -15,7 +15,7 @@ hugo --cleanDestinationDir   # build del sito in public/ (senza bozze)
 ./html2pdf.py <slug>     # PDF di una lezione in public/pdf/ (richiede Prince)
 ```
 
-`html2pdf.py` serve `public/` su un server HTTP temporaneo e lo passa a [Prince](https://www.princexml.com) con il foglio di stile `static/css/print.css`. Va eseguito dopo una build: ad esempio `./html2pdf.py rsu` crea `public/pdf/appunti-tecnologia-rsu.pdf`.
+`html2pdf.py` serve `public/` su un server HTTP temporaneo e lo passa a [Prince](https://www.princexml.com) con il foglio di stile `static/css/print.css`. Va eseguito dopo una build: ad esempio `./html2pdf.py rsu` crea `static/pdf/appunti-tecnologia-rsu.pdf` (versionato, pubblicato a ogni build) e lo copia anche in `public/pdf/`.
 
 ## Struttura
 
@@ -24,6 +24,7 @@ hugo --cleanDestinationDir   # build del sito in public/ (senza bozze)
 | `content/post/` | una lezione per file (`<argomento>.md`) |
 | `static/img/` | immagini e video delle lezioni, con nome `<argomento>-<descrizione>.<ext>` |
 | `static/audio/` | file audio delle lezioni (`.mp3`) |
+| `static/pdf/` | PDF delle lezioni generati con `html2pdf.py` |
 | `static/css/` | `custom.css` (regole `@media print` del sito) e `print.css` (per Prince) |
 | `layouts/shortcodes/` | shortcode personalizzati (vedi sotto) |
 | `layouts/partials/` | override di partial del tema (analytics, metadati dei post) |
