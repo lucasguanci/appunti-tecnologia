@@ -12,7 +12,7 @@ Il sito è generato con [Hugo](https://gohugo.io) e usa il tema [mainroad](https
 hugo server              # anteprima locale su http://localhost:1313
 hugo server -D           # anteprima includendo le bozze (draft = true)
 hugo --cleanDestinationDir   # build del sito in public/ (senza bozze)
-./html2pdf.py <slug>     # PDF di una lezione in public/pdf/ (richiede Prince)
+./html2pdf.py <slug>     # PDF di una lezione in static/pdf/ (richiede Prince)
 ```
 
 ## Pubblicazione
