@@ -302,5 +302,23 @@ while (condizione):
   istruzione
 ```
 L'algoritmo può essere scritto nel seguente modo
-{{< insertCode src="DarkseagreenLightheartedRhodesianridgeback" >}}
+```Python
+messaggio = input("Scrivi il messaggio da criptare: ")
+
+# lunghezza del messaggio
+n = len(messaggio)
+
+messaggioCriptato = ""
+# si parte dall'ultimo carattere (le posizioni vanno da 0 a n-1)
+i = n - 1
+
+while (i >= 0):
+  # si aggiunge il carattere letto a destra di quelli già presenti
+  messaggioCriptato = messaggioCriptato + messaggio[i]
+  # si passa al carattere precedente
+  i = i - 1
+
+print("Il messaggio criptato è:", messaggioCriptato)
+```
+Per esempio, se il messaggio è `ciao mondo`, il programma scrive a video `odnom oaic`.
 
