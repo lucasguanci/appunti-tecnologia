@@ -25,7 +25,7 @@ Il sito è generato con [Hugo](https://gohugo.io) e usa il tema [mainroad](https
 - `./deploy.sh` va eseguito da `main`, finché non si decide di pubblicare la nuova grafica.
 
 **Da fare**
-- Caricare il PDF della lezione *Testi, immagini e suoni in binario* (`static/pdf/appunti-tecnologia-testo-immagini-suoni-in-binario.pdf`), non ancora online: basta `./deploy.sh`.
+- Ricaricare il PDF della lezione *Testi, immagini e suoni in binario*: il primo caricamento si è interrotto e online ce n'è una copia incompleta (1,9 MB invece di 2,6 MB). Basta `./deploy.sh`, che ora controlla le dimensioni dei file caricati.
 - Sul server, in `pdf/`, ci sono 22 PDF più vecchi di altre lezioni che non sono nel repository (lo script non li cancella mai): decidere se rigenerarli con `html2pdf.py` o lasciarli.
 - Sul server ci sono anche cartelle che non fanno parte di questo sito (`demo/`, `scuola8x5/`, `sites/`, `docs/`, `download/`, `epub/`, `archive/`): lo script non le tocca; valutare se servono ancora.
 - Bozze non pubblicate: `RSU--A1A2`, `fotografia--A1A2`, `materiali-carta--A1A2`, `corrente-elettrica`, `disegno-entita-geometriche`, `robotica`, `sostenibilita`.
@@ -51,6 +51,7 @@ hugo --cleanDestinationDir   # build del sito in public/ (senza bozze)
 `deploy.sh` (che esegue `deploy.py`) pubblica `public/` nella cartella `/www.idrovolante.org` dell'hosting Aruba via FTP con TLS, usando [lftp](https://lftp.yar.ru) (`brew install lftp`).
 
 - Il riepilogo raggruppa le differenze per tipo (lezioni, pagine di elenco, immagini, audio, PDF, CSS/JS): `+` nuovo, `~` modificato, `-` da rimuovere.
+- Dopo il caricamento lo script controlla sul server la dimensione di ogni file caricato: i file incompleti (trasferimento interrotto) vengono ricaricati uno alla volta e, se restano sbagliati, segnalati e riproposti alla pubblicazione successiva.
 - Cosa c'è online è ricordato in `.deploy-manifest.json` (hash di ogni file all'ultima pubblicazione, non versionato): il confronto è immediato e le pagine che Hugo rigenera identiche non risultano modificate. Se il file manca, viene ricostruito leggendo dal server le cartelle del sito.
 - Lo script lavora solo sulle cartelle e sui file prodotti da Hugo: le altre cartelle presenti sul server (`demo/`, `scuola8x5/`, `docs/`, …) non vengono mai lette né modificate. I PDF in `pdf/` sul server non vengono mai cancellati.
 

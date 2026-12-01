@@ -233,13 +233,13 @@ def print_summary(local, new, changed, removed, manifest, verbose):
 
 # ---------------------------------------------------------------- azioni
 
-def upload_and_remove(upload, removed):
+def upload_and_remove(upload, removed, parallel=4):
     cmds = [f"lcd {lftp_quote(str(PUBLIC))}"]
     if upload:
         # mput -d ricrea sul server le sottocartelle presenti nei percorsi
         for i in range(0, len(upload), 200):
             chunk = upload[i:i + 200]
-            cmds.append("mput -d -P 4 " + " ".join(lftp_quote(p) for p in chunk))
+            cmds.append(f"mput -d -P {parallel} " + " ".join(lftp_quote(p) for p in chunk))
     for p in removed:
         cmds.append(f"rm {lftp_quote(p)}")
     # cartelle dei file rimossi che non esistono più in public/: rmdir riesce solo se
@@ -249,6 +249,41 @@ def upload_and_remove(upload, removed):
         if not (PUBLIC / d).is_dir():
             cmds.append(f"rmdir {lftp_quote(d)} || echo -n")
     run_lftp(cmds)
+
+
+def remote_sizes(paths):
+    """{percorso: dimensione} sul server per i file indicati (quelli assenti mancano)."""
+    cmds = []
+    for i in range(0, len(paths), 200):
+        chunk = paths[i:i + 200]
+        cmds.append("cls -s --block-size=1 -1 " + " ".join(lftp_quote(p) for p in chunk) + " || echo -n")
+    out = run_lftp(["set cmd:fail-exit false"] + cmds, capture=True)
+    sizes = {}
+    for line in out.splitlines():
+        parts = line.strip().split(None, 1)
+        if len(parts) == 2 and parts[0].isdigit():
+            sizes[parts[1]] = int(parts[0])
+    return sizes
+
+
+def upload_verified(upload, removed, local):
+    """Carica, poi controlla sul server la dimensione di ogni file caricato.
+    I file incompleti (trasferimento interrotto) vengono ricaricati uno alla volta.
+    Restituisce l'elenco dei file che risultano ancora sbagliati."""
+    upload_and_remove(upload, removed)
+    if not upload:
+        return []
+    print("==> Controllo dei file caricati…")
+    sizes = remote_sizes(upload)
+    bad = [p for p in upload if sizes.get(p) != local[p]["size"]]
+    if bad:
+        print(f"    {len(bad)} file incompleti sul server, li ricarico uno alla volta:")
+        for p in bad:
+            print(f"      {p}  ({human(sizes.get(p, 0))} invece di {human(local[p]['size'])})")
+        upload_and_remove(bad, [], parallel=1)
+        sizes = remote_sizes(bad)
+        bad = [p for p in bad if sizes.get(p) != local[p]["size"]]
+    return bad
 
 
 def save_manifest(manifest):
@@ -284,9 +319,17 @@ def deploy(args):
             save_manifest(manifest)
         return
     print("==> Caricamento…")
-    upload_and_remove(new + changed, removed)
-    save_manifest({k: local[k] for k in local})
-    print("Fatto: il sito online è aggiornato.")
+    failed = upload_verified(new + changed, removed, local)
+    # nel manifest vanno solo i file davvero completi sul server: quelli falliti
+    # mantengono la voce precedente (o nessuna) e verranno riproposti la prossima volta
+    updated = {k: v for k, v in local.items() if k not in failed}
+    updated.update({k: manifest[k] for k in failed if k in manifest})
+    save_manifest(updated)
+    if failed:
+        die(f"Attenzione: {len(failed)} file non sono stati caricati correttamente:\n"
+            + "\n".join(f"   {p}" for p in failed)
+            + "\nRiprova con ./deploy.sh")
+    print("Fatto: il sito online è aggiornato (dimensioni dei file controllate).")
 
 
 def cleanup(args):
