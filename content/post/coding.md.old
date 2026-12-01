@@ -1,0 +1,303 @@
++++
+date = "2017-05-06T07:18:59+02:00"
+draft = false
+title = "Informatica"
+categories = [ "classi prime", "classi seconde" ]
+tags = [ "informatica" ]
+sidebar = "right"
++++
+
+# Partiamo dal computer
+Che cosa è un computer? Un __computer__ è una _macchina programmabile capace di eseguire un insieme di operazioni aritmetiche e logiche in maniera automatica_.
+
+Pensiamo adesso a una calcolatrice e domandiamoci se questa è un computer: la risposta è negativa, infatti la calcolatrice esegue in automatico una serie di compiti ma non può essere istruita a svolgerne di nuovi; non è questo il caso di uno smartphone per cui si possono creare nuove app e neppure quello di uno smartwatch o di un frigorifero intelligente (_AI-based_) che con un po' di abilità possono essere riprogrammati per svolgere nuovi compiti.
+
+## Architettura di Von Neumann
+Un computer in genere è costruito implementando quella che si chiama l'__architettura di Von Neumann__.
+
+{{< insertImg align="center" url="mcu-von-neumann.png" >}}
+
+L’architettura di Von Neumann, presentata dal matematico e fisico __John Von Neumann__ a Princeton nel 1945, descrive l’architettura di un computer elettronico digitale costituito da:
+- un’__unità centrale di elaborazione__ (CPU, Central processing Unit) che contiene al suo interno un’unità aritmetico-logica (ALU), i registri del processore e un’unità di controllo;
+- una __memoria__ per immagazzinare sia dati che istruzioni;
+- un __percorso__ (bus) per spostare le informazioni dal processore alla memoria;
+- un meccanismo per l’__ingresso/uscita__ delle informazioni.
+
+## Hardware
+Da un punto di vista della macchina, dell'_hardware_ il funzionamento di un computer ruota dunque attorno al __processore__, che svolge le operazioni, e alla __memoria__, che serve per immagazzinare i dati.
+
+{{< insertImg align="center" url="coding-periferiche.png" >}}
+
+Il processore, a sua volta costituito dalla CPU (Central processing Unit), ALU (Arithmetic Logic Unit) e registri interni, è connesso da una parte a dei dispositivi per l'archiviazione delle informazioni, quali memoria RAM/ROM e disco rigido, dall'altra a un insieme di periferiche esterne che servono per fornire informazioni al computer (_periferiche di input_) e per ottenere informazioni dal computer (_periferiche di output_). Tra le periferiche di input troviamo, mouse, tastiera e scanner, mentre tra quelle di output il monitor, una stampante, un proiettore.
+
+{{< insertImg align="center" url="coding-a9.jpg" >}}
+
+## Le prime macchine calcolatrici
+Le prime macchine che possono essere considerate come gli “antenati” dei moderni calcolatori sono stati semplici dispositivi per il calcolo come l’abaco (ca. 2400 a.C.), macchine per eseguire calcoli astronomici oppure i regoli-calcolatori (introdotti nel 1600).
+{{< insertImg align="center" url="coding-antikythera.jpg" >}}
+Dopo la costruzione della _Macchina Differenziale_ nel 1837 __Charles Babbage__ iniziò a lavorare alla _Macchina Analitica_, una macchina che incorporava una ALU, un meccanismo per il controllo del flusso delle operazione, cicli e istruzioni condizionali. 
+
+{{< insertImg align="center" url="coding-macchina-analitica.jpg" >}}
+
+Il progetto non fu mai completato ma di fatto la Macchina Analitica è stato il primo computer che sia stato progettato e in parte sviluppato. Per questa macchina __Ada Lovelace__, collaboratrice di Babbage, sviluppò quello che è considerato il primo programma per un computer.
+Durante la Seconda Guerra Mondiale si ebbe un notevole sviluppo dei computer: nel 1938 la Marina militare degli Stati Uniti d’America sviluppò un computer analogico elettro-meccanico da montare a bordo di sottomarini e _Colossus_ fu il primo computer digitale programmabile che utilizzava valvole termoioniche (tubi a vuoto), che furono poi sostituite dall’avvento dei _transistor_ a partire dalla loro invenzione nel 1955.
+
+
+# Numeri binari e logica binaria
+Normalmente siamo abituati a contare e a rappresentare i numeri utilizzando dieci cifre {0,1,2,3,4,5,6,7,8,9} e facciamo uso delle decine, delle centinaia, delle migliaia e così via, in pratica utilizziamo quasi senza accorgercene quella che si chiama una _notazione posizionale in base 10_.
+
+Consideriamo per esempio il numero 37698, che possiamo sempre leggere come 3 decine di migliaia, 7 migliaia, 6 centinaia, 9 decine e 8 unità; se utilizziamo le potenze possiamo dunque scriverlo come:
+{{< center >}}
+37698 = 3x10<sup>4</sup>+7x10<sup>3</sup>+6x10<sup>2</sup>+9x10<sup>1</sup>+8x10<sup>0</sup>
+{{< /center >}}
+
+
+Fin qui tutto bene, è così che pensiamo normalmente i numeri, ma un computer, come pensa i numeri?
+Un computer pensa e rappresenta i numeri utilizzando due sole cifre {0,1} e le potenze con base-2, per es. 10001 (uno-zero-zero-zero-uno) è un numero binario.
+
+I numeri infatti possono essere scritti in una base oppure in un'altra e esiste un modo per passare da una base a un'altra.
+
+
+### Conversione da base-2 a base-10
+Per convertire un numero da base-2 a base-10 partiamo dalla cifra sulla destra, che corrisponde alla potenza 2^0 e poi proseguiamo verso sinistra, avevdo cura di moltiplicare la cifra per la corrispondente potenza di 2.
+{{< center >}}
+10001 = 1x2<sup>0</sup>+0x2<sup>1</sup>+0x2<sup>2</sup>+0x2<sup>3</sup>+1x2<sup>4</sup> = 17
+{{< /center >}}
+
+### Conversione da base-10 a base-2
+E' anche possibile convertire un numero da base-10 a base-2.
+La _ricetta_ da seguire è la seguente:
+1. cercare la più grande potenza di 2 che è minore o uguale al numero assegnato
+2. segnare un 1 nella _casella_ corrispondente alla potenza trovata
+3. eseguire la differenza tra il numero di partenza e il numero trovato
+4. ripartire da 1
+
+Per esempio consideriamo il numero 57 e iniziamo cercando la potenza di 2 più vicina a 57, cioè 2^5=32,
+{{< center >}}
+57 = 2<sup>5</sup>+...
+{{< /center >}}
+calcoliamo adesso 57-32=25, quale è la potenza di 2 più vicina a 25? 2^4=16
+{{< center >}}
+57 = 2<sup>5</sup>+2<sup>4</sup>+...
+{{< /center >}}
+continuiamo così, 25-16=9, per cui
+{{< center >}}
+57 = 2<sup>5</sup>+2<sup>4</sup>+2<sup>3</sup>+...
+{{< /center >}}
+9-8=1, per cui la potenza più vicina è proprio 2^0=1
+{{< center >}}
+57 = 2<sup>5</sup>+2<sup>4</sup>+2<sup>3</sup>+2<sup>0</sup>
+{{< /center >}}
+a questo punto dobbiamo fare 1-1=0 e quindi abbiamo finito,
+{{< center >}}
+(57)<sub>10</sub>=(111001)<sub>2</sub>
+{{< /center >}}
+
+Con una mano è anche possibile contare in base-2, utilizzando le dita come fossero cifre binarie: un dito vale 1 se è alzato, 0 se è ritratto, per cui con cinque dita è possibile contare fino a 31, e con dieci dita?
+
+{{< insertImg align="center" url="coding-binary-counting.gif" >}}
+
+## A cosa servono i numeri binari?
+I numeri binari sono utili per rappresentare tutti quei fenomeni che sono caratterizzati da due soli possibili stati.
+Consideriamo per esempio il lancio di una moneta, può uscire testa oppure croce e posso rappresentare testa come 1 e croce come zero: se dopo cinque lanci ho avuto la sequenza testa-testa-croce-testa-croce potrei scriverla in binario come 11010. Allo stesso modo se tengo traccia nel tempo delle giornate in cui è piovuto potrei scrivere su un'agenda pioggia-sole-sole-pioggia-pioggia-pioggia e così via, gli stati possibili sono sempre solamente due –pioggia oppure sole–, per cui potrei rappresentare la sequenza come pioggia-1 e sole-0, ovvero sia 100111.
+
+Se adesso considero un cavo elettrico, questo può essere percorso da corrente (1) oppure non-essere percorso da corrente (0). Vedremo tra poco che un computer digitale è fatto di  minuscoli circuiti che si comportano come interruttori che possono essere chiusi, fanno passare corrente, oppure aperti non-fanno passare corrente. La logica binaria è dunque la scelta naturale per rappresentare il comportamento di una macchina così fatta.
+
+# Il computer digitale
+Un __computer digitale__, come quelli che utilizziamo in genere oggi, si basa su un’elettronica digitale che implementa l’_[algebra di Boole]({{< ref "algebra-di-boole.md" >}})_ (algebra booleana) e utilizza una rappresentazione binaria delle informazioni.
+
+## Informazioni
+Cosa sono le informazioni? Le informazioni per un computer sono tutto quello che è in grado di ricevere in input, elaborare al suo interno e restituire in output.
+
+Se premo dei tasti sulla tastiera, la sequenza di stasti premuti rappresenta delle informazioni, anche lo spostamento del puntatore del mouse e la pressione del tasto destro o sinistro sono informazioni in ingresso nel computer, come pure il gesto fatto sul display di un monitor touch; informazioni sono anche i suoni che riceve un microfono, le immagini che si formano sul display di un monitor e i caratteri che costituiscono un documento.
+
+{{< insertImg align="center" url="coding-binary.png" >}}
+
+Tutti questi dati (queste informazioni) vengono trasformate e elaborate dal computer come sequenze di zeri e uni, quindi **un computer vede e pensa le informazioni come numeri binari**.
+
+
+
+
+## Operatori logici e porte logiche
+Con i numeri binari, oltre alle operazioni aritmetiche classiche si possono fare anche **operazioni logiche**.
+Gli operatori logici fondamentali sono **AND**, **OR** e **NOT**, descritti dalle relative tabelle di verità, a cui corrispondono le **porte logiche** che hanno il loro stesso nome logic-AND, logic-OR e logic-NOT.
+
+{{< insertImg align="center" url="mcu-boolean-algebra.gif" >}}
+
+Tutti i circuiti del processore di un computer sono costituiti da una combinazione di porte logiche, come se fosse fatto da miliardi di interruttori che possono essere accesi oppure spenti.
+
+{{< insertImg align="center" url="coding-and-gates.jpg" >}}
+
+Un computer vede e pensa le informazioni come numeri binari perché è costituito da componenti che sono in grado di elaborare segnali di tipo binario: interruttore acceso/passa corrente, 1, oppure interruttore-spento/non-passa corrente, 0.
+
+
+### Algoritmo
+Un __algoritmo__ è un procedimento che risolve un determinato problema attraverso un numero finito di passi elementari.
+Un esempio di algoritmo è la ricetta per fare una torta.
+
+### Che cosa è un programma?
+Un __programma__ è un insieme di istruzioni che un computer è in grado di comprendere e eseguire.
+Un programma deve essere scritto con un __linguaggio di programmazione__ attraverso la scrittura del _codice sorgente_.
+Come esistono diverse lingue attraverso cui le persone possono esprimersi, così esistono molti linguaggi di programmazione, per es.
+- C
+- Python
+- Java
+- Javascript
+- Ruby
+- Scala
+
+### Codice macchina, la lingua madre di un computer
+Nella maggior parte dei computer le singole istruzioni sono immagazzinate come _codice macchina_ ovvero sia come una sequenza di 0 e 1.
+A una particolare operazione che il computer è in grado di svolgere viene associato un identificativo numerico unico detto _operation code_ (_opcode_). L’istruzione corrispondente al comando per sommare insieme due numeri può così utilizzare il codice specifico per l'addizione.
+I computer più semplici hanno a disposizione un insieme limitato di istruzioni, mentre gli elaboratori più complessi hanno diverse centinaia di codici tra cui scegliere, ciascuno con il suo codice numerico identificativo unico. 
+Dal momento che la memoria di un computer può immagazzinare numeri, può anche immagazzinare i codici di istruzione. In questo modo interi programmi (che sono semplicemente una lista di istruzioni) possono essere rappresentati come una lista di numeri e possono essere essi stessi manipolati internamente dalla macchina come dati numerici. 
+
+Vediamo adesso un esempio di codice macchina costituito da un'istruzione di 32bit (4 byte) per la somma di due numeri dove _rs_, _rt_ e _rd_ sono i registri corrispondenti agli operandi e al risultato, il campo _op_ è l’operation-code corrispondente alla somma (si tralascia il significato dei campi _shamt_ e _funct).
+
+```
+[  op  | rs  | rt  | rd  |shamt| funct]
+ 000000 00001 00010 00011 00000 100000
+```
+
+### Linguaggio assembler
+Anche se è possibile scrivere programmi per computer come sequenze di numeri binari in linguaggio macchina, questo non è semplice in pratica e porta a diversi errori, per cui si è soliti associare a ciascuna operazione di base un breve nome che funge da identificativo dell’operazione stessa e che sia semplice da ricordare, per esempio ADD, SUB, JUMP etc. 
+L’insieme di questi nomi mnemonici costituisce il _linguaggio assembly_ di un processore.
+La conversione da programmi scritti in linguaggio assembly a programmi che il computer sappia realmente interpretare (linguaggio macchina), viene svolta da un programma che prende il nome di _assembler_. Di seguito viene riportato un esempio di codice assembly per eseguire la somma di due numeri.
+
+```
+.DATA
+prompt_msg1 db 	“Please input the first number: “, 0
+prompt_msg2 db 	“Please input the second number: “, 0
+sm_msg 		“The sum is “, 0
+
+.CODE
+	.STARTUP
+	PutStr prompt_msg1	; request first number
+	GetInt CX		; CX = first number
+	PutStr prompt_msg2	; request first number
+	GetInt DX		; DX = second number
+	
+	push CX		; place first number on stack
+	push DX		; place second number on stack
+	mov AX, CX		; sum = AX = CX
+	add AX, DX		; sum = sum + DX = CX + DX
+	PutStr sum_msg	; display “The sum is “
+	PutInt AX
+	nwln
+done:
+	.EXIT
+```
+
+### La memoria nella macchina a registri
+Il modello di macchina a registri deriva dall’architettura di Von Neumann e prevede l'utilizzo di una memoria, la memoria ad accesso casuale, o _random access memory_ RAM.
+Possiamo pensare la memoria come una serie di cassetti impilati uno sull'altro, ciascuno con un'etichetta che lo identifica. Ciasun cassetto può contenere un istruzione da eseguire o un valore (un numero).
+Per accedere a una posizione della memoria, ovvero sia al contenuto di un cassetto, un programma utilizza l'_indirizzo di memoria_, l'identificativo riportato sull'etichetta. 
+In questo modo vengono memorizzate nella memoria RAM sia le istruzioni che compongono un programma che gli input e gli output del programma.
+Il compito dell'Unità di Controllo è quello di seguire il flusso delle operazioni previsto dal programma, caricando nei registri del processore le istruzioni corrette e i dati presenti in memoria, così che la CPU possa portare a termine tutte le operazioni previste e completare il compito assegnato.
+
+Esempio di programma che esegue la divisione tra due numeri interi, sulla sinistra è riportato l’indirizzo di memoria, sulla destra il contenuto della cella di memoria
+```
+000	START: leggi a
+001	leggi b
+002	BRANCH: if b=0 then goto EXIT
+003	d = a/b
+004	print d
+005	goto EXIT
+006	EXIT: exit
+```
+L'Unità di controllo si preoccupa di seguire il flusso del programma e di far eseguire alla CPU le istruzioni necessarie, in questo caso se b è diverso da zero la sequenza di indirizzi di memoria che vengono visitati è: 000, 001, 002, 003, 004, 005, 006; nel caso in cui b sia uguale a zero invece la sequenza è: 000, 001, 002, 006.
+
+
+### Linguaggi di alto livello, Python
+![Python logo](/img/coding-python-logo.png)
+
+__Python__ è stato concepito alla fine degli anni '80 e la sua implementzione è iniziata nel Dicembre 1989 da __Guido van Rossum__ al CWI (Centrum Wiskunde & Informatica – National Research Institute for Mathematics and Computer Science) in Olanda.
+Python permette diversi stili di programmazione, tra cui la _programmazione imperativa_.
+
+#### Programmazione imperativa
+La programmazione imperativa usa comandi che cambiano lo stato di un programma: in maniera analoga all'imperativo del linguaggio, un programma imperativo è composto da comandi che il computer deve eseguire.
+Il codice scritto viene poi tradotto in linguaggio macchina, un linguaggio comprensibile dalla CPU, e lo stato di un programma risulta definito dal contenuto della memoria.
+In programmazione imperativa l'ordine dei comandi specifica l'ordine di esecuzione e comandi successivi devono essere eseguiti senza sovrapposizioni.
+
+### Struttura di un programma
+
+### P1
+<script src="//repl.it/embed/G6Kz/1.js"></script>
+
+### Calcolo del prodotto di due numeri
+_Determinare l'algoritmo di un programma che, dati due numeri qualsiasi, restituisce a video il calcolo del prodotto_.
+Per prima cosa consideriamo il diagramma a blocchi dell'algoritmo che avrà una struttura del tipo:
+{{< insertImg align="center" url="coding-prodotto-flowchart.png" >}}
+Si può osservare che il diagramma a blocchi ha una struttura _lineare_, ovvero sia esiste un unico percorso (lineare) che porta dall'inizio alla fine del programma.
+Una volta sviluppato il diagramma a blocchi è possibile implementare l'algoritmo con un qualsiasi linguaggio di programmazione – nel nostro caso Python.
+
+<iframe height="400px" width="100%" src="https://repl.it/@LucaSguanci/prodottoTraDueNumeri?lite=true" scrolling="no" frameborder="no" allowtransparency="true" allowfullscreen="true" sandbox="allow-forms allow-pointer-lock allow-popups allow-same-origin allow-scripts allow-modals"></iframe>
+
+### Calcolo del quoziente di due numeri
+_Determinare l'algoritmo di un programma che, dati due numeri qualsiasi, restituisce a video il loro quoziente_.
+Nel caso del quoziente dobbiamo tener presente che il denominatore deve essere diverso da zero, altrimenti la divisione è impossibile. Il programma dovrà quindi valutare la condizione "_denominatore diverso da zero_" e, se questa risulta essere vera, procedere con il calcolo del quoziente, in caso contrario (la condizione è falsa) avvertire l'utente che il calcolo non è possibile.
+Per prima cosa consideriamo il diagramma a blocchi dell'algoritmo che stavolta avrà una struttura del tipo:
+{{< insertImg align="center" url="coding-quoziente-flowchart.png" >}}
+Questo è un esempio di diagramma _non-lineare_, infatti non esiste più un solo percorso che permetta di procedere dall'inizio alla fine, perché la presenza di una condizione crea due percorsi distinti.
+Per implementare in Python un algoritmo in cui è presente una condizione, si utilizzano le _istruzioni condizionali_, in particolare l'istruzione **if**, che ha una sintassi del tipo
+```Python
+if (condizione):
+  blocco istruzioni
+elif (condizione alternativa 1):
+	blocco istruzioni
+..
+elif (condizione alternativa n):
+	blocco istruzioni
+else:
+  blocco istruzioni
+```
+Il nostro algoritmo può così essere implementato in Python:
+<iframe height="400px" width="100%" src="https://repl.it/@LucaSguanci/quozienteTraDueNumeri?lite=true" scrolling="no" frameborder="no" allowtransparency="true" allowfullscreen="true" sandbox="allow-forms allow-pointer-lock allow-popups allow-same-origin allow-scripts allow-modals"></iframe>
+
+### Turtle graphics
+_Scrivere l'algoritmo di un programma che, dati il numero dei lati e la lunghezza del lato di un poligono regolare, disegni a video il poligono_.
+Per scrivere l'algoritmo possiamo pensare a risolvere un problema più semplice, ovvero sia quello di disegnare con Turtle Graphics un triangolo equilatero di lato qualsiasi.
+
+<iframe height="400px" width="100%" src="https://repl.it/@LucaSguanci/WhirlwindNumbKouprey?lite=true" scrolling="no" frameborder="no" allowtransparency="true" allowfullscreen="true" sandbox="allow-forms allow-pointer-lock allow-popups allow-same-origin allow-scripts allow-modals"></iframe>
+
+La prima cosa da osservare è il valore dell'angolo di rotazione. Poiché la rotazione è a sinistra, la tartaruga va ruotata di un angolo pari al supplementare dell'angolo interno del triangolo, in questo caso, essendo il triangolo equilatero, l'angolo interno ha ampiezza 60° e il supplementare ha ampiezza pari a 180°-60°=120°.
+Nel caso di un triangolo con un numero qualsiasi _n_ di lati, il valore dell'angolo interno _alfa_ si può calcolare con la formula:
+{{< center >}}
+alfa = ( 1 - 2/n ) * 180
+{{< /center >}}
+per cui l'angolo supplementare _beta_ risulta pari a:
+{{< center >}}
+beta = 180 - (( 1 - 2/n ) * 180)
+{{< /center >}}
+
+Possiamo anche osservare che, nella parte di codice relativa al disegno del triangolo, si ripete tre volte la coppia di istruzioni
+```Python
+t.forward(l)
+t.left(120)
+```
+
+Nel caso del disegno di un poligono che ha un numero qualsiasi _n_ di lati, possiamo semplificare il codice utilizzando un _ciclo_, ovvero sia una struttura Python che permette di ripetere alcune istruzioni. Una di queste strutture è la struttura **for**, che ha la seguente sintassi
+```Python
+for x in range(10):
+  istruzione
+```
+in questo caso l'istruzione viene ripetuta tante volte quanto è indicato dall'argomento della funzione `range()`, ovvero sia dieci volte.
+
+L'algoritmo può così essere modificato nel seguente modo:
+<iframe height="400px" width="100%" src="https://repl.it/@LucaSguanci/InfiniteElementaryIberianbarbel?lite=true" scrolling="no" frameborder="no" allowtransparency="true" allowfullscreen="true" sandbox="allow-forms allow-pointer-lock allow-popups allow-same-origin allow-scripts allow-modals"></iframe>
+
+### Criptare un messaggio
+La *crittografia* (dal greco _kryptós_, "nascosto", e _graphía_, scrittura) si occupa delle "scritture nascoste", ovvero sia di scritture che non rivelano il messaggio che si vuole comunicare.
+{{< insertImg align="center" url="coding-cripto-chiavi.png" >}}
+Una delle strategie più semplici per **criptare** un messaggio è quella di trasmettere il messaggio con i caratteri invertiti, i.e. il primo carattere nel messaggio trasmesso corrisponde all'ultimo carattere del messaggio reale, il secondo al penultimo e così via.
+{{< insertImg align="center" url="coding-cripto-msg.png" >}}
+
+L'idea alla base dell'algoritmo è semplice: leggiamo ogni caratere del messaggio orginale partendo dall'ultimo carattere e procediamo indietro verso il primo; ogni carattere letto costituisce un nuovo elemento del messaggio criptato che viene così costruito un passo alla volta, semplicemente aggiungendo un nuovo carattere alla destra di quelli già presenti.
+Perché l'algoritmo funzioni per qualsiasi messaggio possiamo ottenre la lunghezza del messaggio e poi iterare (ripetere) l'operazione di base di memorizzazione del carattere appena letto nel nuovo messaggio (quello criptato). Per ripetere l'operazione di base possiamo utilizzare un ciclo, per esempio con il costrutto **while**, che ripete un blocco di istruzioni finché la condizione che viene testata è verificata.
+
+```Python
+while (condizione):
+  istruzione
+```
+L'algoritmo può essere scritto nel seguente modo
+<iframe height="400px" width="100%" src="https://repl.it/@LucaSguanci/DarkseagreenLightheartedRhodesianridgeback?lite=true" scrolling="no" frameborder="no" allowtransparency="true" allowfullscreen="true" sandbox="allow-forms allow-pointer-lock allow-popups allow-same-origin allow-scripts allow-modals"></iframe>

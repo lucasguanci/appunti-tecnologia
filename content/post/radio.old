@@ -1,0 +1,70 @@
++++
+date = "2017-05-14T21:14:01+02:00"
+draft = false
+title = "Radio"
+
++++
+
+## Segnali e segnali elettrici
+Un __segnale__ rappresenta una qualsiasi grandezza fisica che varia nel tempo, e fornisce informazioni sul comportamento di un fenomeno.
+Consideriamo per esempio un microfono che riceve la voce di una persona che parla.
+Il microfono è un _trasduttore di pressione_, ovvero sia un dispositivo in grado di convertire il segnale sonoro, che è un'onda di pressione che si propaga nell'aria, in un __segnale elettrico__, ovvero sia in una differenza di potenziale che si stabilisce tra i capi del microfono.
+
+![](/img/radio-microphone.png)
+
+Questa differenza di potenziale, che varia nel tempo, è un esempio di segnale elettrico.
+
+![](/img/radio-segnale-elettrico.gif)
+
+Segnali elettrici quali i segnali telegrafici venivano già trasmessi a distanza su cavo dagli anni '30 del XIX secolo.
+Dopo l'introduzione delle equazioni di Maxwell e l'esperimento di Hertz del 1887, diversi scienziati iniziarono a porsi la domanda se fosse possibile trasmettere a distanza un segnale senza l'utilizzo di cavi.
+
+## Onde elettromagnetiche
+
+![](/img/radio-onde-caratteristiche.gif)
+
+Un'__onda__ (o sinusoide) è un'oscillazione che si propaga in un mezzo.
+I parametri fisici che servono a descrivere un'onda sono:
+- la __lunghezza d'onda__, ovvero sia la distanza tra due creste successive di un'onda
+- l'__ampiezza__, ovvero sia la distanza (verticale) tra un picco e l'asse delle ascisse
+- la __frequenza__, ovvero sia il numero di volte che un'onda si ripete in un secondo.
+
+La __radiazione elettromagnetica__ è il termine con cui si indica l'insieme di tutte le frequenze conosciute.
+Lo __spettro elettromagnetico__ si estende da frequenze inferiori alle basse frequenze (grandi lunghezze d'onda) utilizzate per le comunicazioni radio, fino alle alte frequenze (piccole lunghezze d'onda) della radiazione gamma, con onde che variano in lunghezza d'onda dalle migliaia di chilometri a una frazione del diametro di un atomo.
+![](/img/radio-Electromagnetic-Spectrum.png)
+
+## Trasmissione senza fili (segnali wireless)
+Nella seconda metà dell'ottocento si era a conoscenza che onde  elettromagnetiche con lunghezze d'onda dell'ordine dei metri possono trasmettersi a distanze elevate.
+Si pensò di utilizzare questo tipo di onde per trasmettere a distanza un segnale elettrico: l'idea è quella di utilizzare queste onde (a frequenza elevata) come vettori su cui far viaggiare segnali elettrici che variano molto più lentamente nel tempo (segnali con frequenza minore).
+<div style="text-align:center">
+![](/img/radio-am.png)
+</div>
+Questo processo per cui l'ampiezza di un'onda portante a alta frequenza viene modificata da un segnale elettrico a più bassa frequenza si chiama __modulazione__, ed è il principio alla base del funzionamento delle __trasmissioni radio a distanza__.
+
+<h3>Tesla e Marconi</h3>
+Fin dal 1892 __Nikola Tesla__ mette a punto i primi progetti per una radio e nel 1898 brevetta una _barca-robot_ controllata da radio onde.
+La barca aveva un'antenna che riceveva le onde radio inviate da Tesla e che venivano tradotte in movimenti meccanici della barca.
+<div style="text-align:center">
+![](/img/radio-tesla-boat.jpg)
+</div>
+
+Nel 1894 __Guglielmo Marconi__ inizia a lavorare a una telegrafia senza fili che sfrutta le onde di Hertz (_onde radio_).
+Marconi ottiene il primo brevetto nel 1896 e negli anni successivi sviluppa un sistema commerciale.
+<div style="text-align:center">
+![](/img/radio-guglielmo-marconi.jpg)
+</div>
+
+Gli sviluppi della radio subiscono un'accelerazione durante la Prima Guerra Mondiale con l'introduzione delle valvole termoioniche.
+A partire dal 1920 iniziano le prime trasmissioni radiofoniche e con la Seconda Guerra Mondiale si affermano ulteriormente i sistemi di comunicazione basati sulle onde radio.
+
+
+## La radio
+La __radio__ è un dispositivo che utilizza le onde radio per trasmettere informazioni a distanza senza fili, attraverso la modulazione di grandezze fisiche del campo elettromagnetico che può trasmettersi a distanza come onda.
+
+Quando un'onda radio colpisce un conduttore elettrico, il campo elettromagentico oscillante induce una corrente alternata nel conduttore. L'informazione codificata nell'onda può essere estratta e il segnale originale può così essere ricostruito.
+<div style="text-align:center">
+![](/img/radio-radio.gif)
+</div>
+Un sistema radio per funzionare ha bisogno di un __trasmettitore__ per generare l'onda portante, attraverso un __oscillatore__, e effettuare la modulazione del segnale da trasmettere, e un'__antenna__, che trasforma il segnale elettrico in un'onda elettromagnetica in grado di propagarsi nello spazio. Il segnale può essere il segnale elettrico di un microfono che trasforma la voce dello _speaker_ in una differenza di potenziale variabile nel tempo.
+Per ricevere il segnale è necessario un __ricevitore__, in cui un'antenna riceve la radiazione elettromagnetica e la converte in corrente elettrica.
+Un __demodulatore__ separa poi il segnale dalla portante e lo invia a un altoparlante. Si rende necessario anche un __sintonizzatore__, per selezionare quale frequenza, e dunque quale trasmissione radio, si vuole ascoltare.

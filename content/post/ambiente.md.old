@@ -1,0 +1,79 @@
++++
+date = "2017-10-16T05:51:01+02:00"
+draft = false
+title = "Ambiente, risorse naturali e materiali"
+categories = [ "classi prime" ]
+tags = [ "ambiente", "materiali" ]
+sidebar = "right"
++++
+
+## Ambiente
+
+{{< insertImg align="center" url="environment-canada.jpg" >}}
+
+L'**ambiente** è tutto ciò che ci circonda e ci comprende.<br/>
+Può essere costituito da esseri *viventi* o *non-viventi* e include le forze fisiche, chimiche e le altre forze naturali.
+
+Gli esseri viventi vivono all'interno dell'ambiente e interagiscono costantemente con esso. Ci sono interazioni tra animali, piante, suolo, acqua e altri organismi viventi e non-viventi.
+
+{{< insertImg align="left" url="environment-berlin-kreuzberg.jpg" >}}
+
+## Risorse naturali
+Le **risorse naturali** sono delle risorse che esistono indipendentemente dall'uomo.
+Sulla terra le risorse naturali sono: la luce del sole, l'atmosfera, l'acqua, il suolo (con i minerali) e la vegetazione, le piante e la vita animale.
+
+{{< insertImg align="center" url="environment-natural-resources.jpg" >}}
+
+Le risorse naturali possono essere classificate in vari modi e una classificazione particolarmente importante è quella tra ***risorse rinnovabili*** e ***risorse non-rinnovabili***.
+
+{{< insertImg align="center" url="environment-renewable-and-non-renewable-natural-resources.jpg" >}}
+
+Le **risorse rinnovabili** sono tutte quelle che possono riformarsi naturalmente o la cui quantità non è modificata in modo sostanziale dall'attività umana.
+Dal punto di vista dell'uomo una risorsa è rinnovabile se può rigenerarsi in tempi utili per la vita umana.\\
+Tra le risorse rinnovabili abbiamo il sole, l'acqua, il vento, le piante e gli animali.
+
+Le **risorse non-rinnovabili** sono presenti in quantità limitate e una volta consumate non possono essere rigenerate.
+Dal punto di vista dell'uomo sono inoltre non-rinnovabili le risorse che non possono essere rigenerate in tempi utili per la vita dell'uomo.
+Esempi di risorse naturali non-rinnovabili sono i minerali, il petrolio, il suolo.
+
+## Materie prime
+
+![](/img/environment-materie-prime.jpg)
+
+A partire dalle risorse naturali si ottengono le **materie prime**, ovvero sia le *sostanze grezze da cui si ricavano i materiali*.
+Per esempio possiamo considerare l'albero, da cui si ricava il legno e la carta, oppure la silice, che si estrae da depositi rocciosi e da cui si può ricavare il vetro.
+
+## Materiali
+Il termine **materiale** fa riferimento alla specifica natura chimico-fisica di un corpo (quale può essere ad esempio un manufatto, un minerale o un tessuto vegetale o animale) alla quale sia possibile associare a livello macroscopico un insieme di proprietà fisiche e tecnologiche (ad esempio: densità, conducibilità termica, durezza).
+
+{{< insertImg align="center" url="environment-materiale-legno.jpg" >}}
+{{< insertImg align="center" url="environment-materiale-lignina.png" >}}
+
+
+### Proprietà fisico-chimiche, meccaniche e tecnologiche
+
+Le proprietà fisiche e chimiche riguardano la natura dei materiali e la loro struttura e ne caratterizzano il comportamento.
+Le proprietà che rientrano in questa categoria sono:
+
++ **aspetto superficiale**
++ **densità** (o peso specifico), definita come il rapporto tra massa e volume di un corpo. In particolare l'acqua ha densità 1 kg/dm<sup>3</sup>
++ **conducibilità termica**, la capacità di condurre il calore
++ **conducibilità elettrica**, la capacità di condurre l'elettricità
++ **inalterabilità**
++ **temperatura di fusione**
+
+Le proprietà meccaniche indicano l'attitudine dei materiali a resistere ai vari tipi di sollecitazioni meccaniche, tra le più importanti abbiamo:
+
++ **durezza**, ovvero sia la capacità di un materiale di resistere alla penetrazione di un altro corpo;
++ **tenacità** (o resilienza), la capacità di resistere a un urto senza rompersi
++ **resistenza meccanica**, ovvero sia la capacità di resistere a sforzi statici, in particolare alle cinque principali sollecitazioni semplici: **trazione** (A, *tension*), **compressione** (B, *compression*), **flessione** (E, *bending*), **taglio** (D, *shear*) e **torsione** (C, *torsional*).
+
+![](/img/materiali-sollecitazioni.png)
+
+Le **proprietà tecnologiche** dei materiali riguardano la loro lavorabilità e possibilità di trasformazione, tra le altre possiamo trovare:
+
++ **fendibilità**, la capacità di lasciarsi scalfire;
++ **duttilità**, ovvero sia la capacità di essere ridotti in lamine sottili;
++ **malleabilità**, la capacità di essere lavorato se sottoposto a pressione.
+
+![](/img/materiali-proprieta-tecnologiche.jpg)
