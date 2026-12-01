@@ -15,6 +15,7 @@ Il sito è generato con [Hugo](https://gohugo.io) e usa il tema [mainroad](https
 - Nuova lezione *Testi, immagini e suoni in binario* (classi seconde).
 - Repository su GitHub: [lucasguanci/appunti-tecnologia](https://github.com/lucasguanci/appunti-tecnologia), ramo `main`.
 - Pubblicazione con `./deploy.sh`: riepilogo delle differenze e conferma prima di caricare (vedi sotto).
+- Pulizia del server fatta con `./deploy.sh --pulisci`: tolti dalle cartelle del sito i file rimasti da versioni precedenti (`.html.bak`, pagine di prova e bozze vecchie, immagini non usate, CSS/JS del vecchio tema, la copia di un vecchio sito dentro `audio/`).
 
 **Nuova grafica: in lavorazione, ramo `redesign`**
 - Sul ramo `redesign` c'è una prima versione: tema minimale (`themes/idrovolante`), una colonna di testo, tema chiaro/scuro automatico, lezioni raggruppate per classe in home page, ricerca con filtri (Classe, Argomento, Versione) fatta con [Pagefind](https://pagefind.app), senza pagine di categorie e tag.
@@ -24,7 +25,7 @@ Il sito è generato con [Hugo](https://gohugo.io) e usa il tema [mainroad](https
 - `./deploy.sh` va eseguito da `main`, finché non si decide di pubblicare la nuova grafica.
 
 **Da fare**
-- Pulizia del server: `./deploy.sh --pulisci -n` per vedere l'elenco, poi `./deploy.sh --pulisci`. Sono rimasti `.html.bak`, pagine di prova e bozze vecchie, circa 230 immagini non usate e una copia di un vecchio sito dentro `audio/`.
+- Caricare il PDF della lezione *Testi, immagini e suoni in binario* (`static/pdf/appunti-tecnologia-testo-immagini-suoni-in-binario.pdf`), non ancora online: basta `./deploy.sh`.
 - Sul server, in `pdf/`, ci sono 22 PDF più vecchi di altre lezioni che non sono nel repository (lo script non li cancella mai): decidere se rigenerarli con `html2pdf.py` o lasciarli.
 - Sul server ci sono anche cartelle che non fanno parte di questo sito (`demo/`, `scuola8x5/`, `sites/`, `docs/`, `download/`, `epub/`, `archive/`): lo script non le tocca; valutare se servono ancora.
 - Bozze non pubblicate: `RSU--A1A2`, `fotografia--A1A2`, `materiali-carta--A1A2`, `corrente-elettrica`, `disegno-entita-geometriche`, `robotica`, `sostenibilita`.
