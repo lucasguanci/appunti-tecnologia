@@ -111,7 +111,7 @@ Dobbiamo applicare di nuovo le proporzioni per stabilire le dimensioni in pixel 
 
  -->
 ## E utilizzando un algoritmo?
-Sono stati sviluppati diversi algoritmi per il calcolo del valore numeric   o di Pi greco, che sfruttano diversi metodi matematici.
+Sono stati sviluppati diversi algoritmi per il calcolo del valore numerico di Pi greco, che sfruttano diversi metodi matematici.
 Prendiamone in considerazione due, il primo sfrutta l'__algoritmo di Wallis__,
 
 $$\frac{\pi}{2} = (\frac{2\cdot2}{1 \cdot 3}) \cdot (\frac{4\cdot4}{3\cdot5}) \cdot (\frac{6\cdot6}{5\cdot7})\cdot\ldots$$
@@ -123,12 +123,46 @@ $$\frac{\pi}{4} = 1-\frac{1}{3}+\frac{1}{5}-\frac{1}{7}+\frac{1}{9}-\frac{1}{11}
 Possiamo implementare entrambi gli algortimi con un linguaggio di programmazione, per esempio in C oppure in Python, e determinare così un valore approssimato di Pi Greco.
 
 Esempio di algoritmo per il calcolo di Pi Greco in C:
-<iframe height="400px" width="100%" src="https://repl.it/@LucaSguanci/pi-greco?lite=true" scrolling="no" frameborder="no" allowtransparency="true" allowfullscreen="true" sandbox="allow-forms allow-pointer-lock allow-popups allow-same-origin allow-scripts allow-modals"></iframe>
+```C
+#include <stdio.h>
+
+int main(void) {
+  int N = 1000;          // numero di passi
+  double wallis = 1.0;   // prodotto di Wallis
+  double taylor = 0.0;   // somma della serie di Taylor
+
+  for (int k = 1; k <= N; k++) {
+    // Wallis: si moltiplica per (2k * 2k) / ((2k-1) * (2k+1))
+    wallis = wallis * (2.0*k) * (2.0*k) / ((2.0*k - 1) * (2.0*k + 1));
+    // Taylor: si somma o si sottrae 1/(2k-1), alternando i segni
+    if (k % 2 == 1)
+      taylor = taylor + 1.0 / (2*k - 1);
+    else
+      taylor = taylor - 1.0 / (2*k - 1);
+  }
+
+  printf("Wallis: %f\n", 2 * wallis);
+  printf("Taylor: %f\n", 4 * taylor);
+  return 0;
+}
+```
 
 Esempio di algoritmo per il calcolo di Pi Greco in Python:
-<iframe height="400px" width="100%" src="https://repl.it/@LucaSguanci/pi-calculation?lite=true" scrolling="no" frameborder="no" allowtransparency="true" allowfullscreen="true" sandbox="allow-forms allow-pointer-lock allow-popups allow-same-origin allow-scripts allow-modals"></iframe>
+```Python
+N = int(input("Numero di passi: "))
 
-Il risultato del calcolo per il codice scritto in Python viene mostrato nella seguente figura:
+wallis = 1   # prodotto di Wallis
+taylor = 0   # somma della serie di Taylor
+
+for k in range(1, N + 1):
+  # Wallis: si moltiplica per (2k * 2k) / ((2k-1) * (2k+1))
+  wallis = wallis * (2*k) * (2*k) / ((2*k - 1) * (2*k + 1))
+  # Taylor: si somma o si sottrae 1/(2k-1), alternando i segni
+  taylor = taylor + (-1)**(k + 1) / (2*k - 1)
+  print(k, "Wallis:", 2 * wallis, "Taylor:", 4 * taylor)
+```
+
+Il programma in Python scrive a video, passo dopo passo, i valori approssimati di Pi greco ottenuti con i due metodi. Nei grafici seguenti questi valori sono riportati per 50 e per 10000 passi: entrambi si avvicinano a 3.14159…, quello di Taylor oscillando sopra e sotto il valore esatto, quello di Wallis crescendo lentamente:
 
 {{< insertImg align="center" url="pi-calculation-50.png" >}}
 
