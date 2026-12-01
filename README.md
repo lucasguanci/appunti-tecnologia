@@ -18,12 +18,19 @@ hugo --cleanDestinationDir   # build del sito in public/ (senza bozze)
 ## Pubblicazione
 
 ```sh
-./deploy.sh              # build + prova: elenca i file che verrebbero caricati
-./deploy.sh --go         # build + caricamento su www.idrovolante.org
-./deploy.sh --delete     # prova: elenca anche i file sul server che verrebbero cancellati
+./deploy.sh              # build, riepilogo delle differenze con il sito online, conferma, caricamento
+./deploy.sh -n           # solo riepilogo, non carica nulla
+./deploy.sh -v           # riepilogo senza elenchi abbreviati
+./deploy.sh --pulisci    # elenca e (dopo conferma) cancella i file rimasti sul server che non fanno più parte del sito
 ```
 
-`deploy.sh` usa [lftp](https://lftp.yar.ru) (`brew install lftp`) per sincronizzare `public/` con la cartella `/www.idrovolante.org` dell'hosting Aruba via FTP con TLS, caricando solo i file nuovi o modificati. Le credenziali FTP sono nel Portachiavi di macOS (servizio `idrovolante-ftp`) e non nel repository; per salvarle:
+`deploy.sh` (che esegue `deploy.py`) pubblica `public/` nella cartella `/www.idrovolante.org` dell'hosting Aruba via FTP con TLS, usando [lftp](https://lftp.yar.ru) (`brew install lftp`).
+
+- Il riepilogo raggruppa le differenze per tipo (lezioni, pagine di elenco, immagini, audio, PDF, CSS/JS): `+` nuovo, `~` modificato, `-` da rimuovere.
+- Cosa c'è online è ricordato in `.deploy-manifest.json` (hash di ogni file all'ultima pubblicazione, non versionato): il confronto è immediato e le pagine che Hugo rigenera identiche non risultano modificate. Se il file manca, viene ricostruito leggendo dal server le cartelle del sito.
+- Lo script lavora solo sulle cartelle e sui file prodotti da Hugo: le altre cartelle presenti sul server (`demo/`, `scuola8x5/`, `docs/`, …) non vengono mai lette né modificate. I PDF in `pdf/` sul server non vengono mai cancellati.
+
+Le credenziali FTP sono nel Portachiavi di macOS (servizio `idrovolante-ftp`) e non nel repository; per salvarle:
 
 ```sh
 security add-generic-password -s idrovolante-ftp -a <utente-ftp> -w
