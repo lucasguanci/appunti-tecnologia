@@ -23,6 +23,7 @@ hugo --cleanDestinationDir   # build del sito in public/ (senza bozze)
 |---|---|
 | `content/post/` | una lezione per file (`<argomento>.md`) |
 | `static/img/` | immagini e video delle lezioni, con nome `<argomento>-<descrizione>.<ext>` |
+| `static/audio/` | file audio delle lezioni (`.mp3`) |
 | `static/css/` | `custom.css` (regole `@media print` del sito) e `print.css` (per Prince) |
 | `layouts/shortcodes/` | shortcode personalizzati (vedi sotto) |
 | `layouts/partials/` | override di partial del tema (analytics, metadati dei post) |
