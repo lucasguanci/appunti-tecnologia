@@ -15,6 +15,22 @@ hugo --cleanDestinationDir   # build del sito in public/ (senza bozze)
 ./html2pdf.py <slug>     # PDF di una lezione in public/pdf/ (richiede Prince)
 ```
 
+## Pubblicazione
+
+```sh
+./deploy.sh              # build + prova: elenca i file che verrebbero caricati
+./deploy.sh --go         # build + caricamento su www.idrovolante.org
+./deploy.sh --delete     # prova: elenca anche i file sul server che verrebbero cancellati
+```
+
+`deploy.sh` usa [lftp](https://lftp.yar.ru) (`brew install lftp`) per sincronizzare `public/` con la cartella `/www.idrovolante.org` dell'hosting Aruba via FTP con TLS, caricando solo i file nuovi o modificati. Le credenziali FTP sono nel Portachiavi di macOS (servizio `idrovolante-ftp`) e non nel repository; per salvarle:
+
+```sh
+security add-generic-password -s idrovolante-ftp -a <utente-ftp> -w
+```
+
+## PDF
+
 `html2pdf.py` serve `public/` su un server HTTP temporaneo e lo passa a [Prince](https://www.princexml.com) con il foglio di stile `static/css/print.css`. Va eseguito dopo una build: ad esempio `./html2pdf.py rsu` crea `static/pdf/appunti-tecnologia-rsu.pdf` (versionato, pubblicato a ogni build) e lo copia anche in `public/pdf/`.
 
 ## Struttura
