@@ -183,7 +183,7 @@ p = a * b
 print("Il prodotto di {0} per {1} è {2}".format(a, b, p))
 ```
 Attenzione alla funzione di output, `print()`, che questa volta viene utilizzata per restituire all'utente un testo in cui vogliamo far comparire anche il valore di alcune variabili utilizzate. Per far questo si utilizzano dei segnaposto `{0}` `{1}` etc, che saranno sostituiti, in ordine, dal valore delle variabili argomento della funzione `format()`. Nell'esempio qui sopra a `{0}` verrà sostituito il valore di `a`, a `{1}` il valore di `b` e così via, in questo modo, se in memoria avessimo avuto a=5 e b=3, in output sarebbe stato visualizzato _Il prodotto di 3 per 5 è 15_.
-Potete vedere il codice in azione su [repl.it](https://repl.it/@LucaSguanci/prodottoTraDueNumeri).
+Potete provare il codice copiandolo in un ambiente di sviluppo per Python, per esempio [Thonny](https://thonny.org) o IDLE.
 
 ### Calcolo del quoziente di due numeri
 _Determinare l'algoritmo di un programma che, dati due numeri qualsiasi, restituisce a video il loro quoziente_.
@@ -220,7 +220,7 @@ else:
   print("Attenzione, divisione impossibile!")
   print("Il divisore è uguale a zero!")
 ```
-Potete vedere il codice in azione su [repl.it](https://repl.it/@LucaSguanci/PON-calcolatrice-divisione).
+Potete provare il codice copiandolo in un ambiente di sviluppo per Python, per esempio [Thonny](https://thonny.org) o IDLE.
 
 
 ### Turtle graphics
@@ -252,13 +252,54 @@ ruga = turtle.Turtle()
 che in pratica si legge, _chiamare la funzione Turtle() presente nel modulo turtle_ (ricordarsi di fare attenzione alle lettere maiuscole e minuscole).
 
 Una volta che abbiamo creato una tartaruga, possiamo iniziare a muoverlo sulla tela (_canvas_), per esempio utilizzando la funzione `forward()` per spostarla in avanti e la funzione `left()` per farla girare a sinistra:
-{{< insertCode src="https://replit.com/@LucaSguanci/LikableBelatedYottabyte" >}}
+```Python
+import turtle
+
+# fullscreen the canvas
+screen = turtle.Screen()
+screen.setup(1.0, 1.0)
+
+# creare una tartaruga
+ruga = turtle.Turtle()
+
+# muovere la tartaruga
+ruga.forward(100)   # avanti di 100 passi
+ruga.left(90)       # rotazione a sinistra di 90°
+ruga.forward(100)
+ruga.left(90)
+ruga.forward(50)
+
+# prevent the canvas from closing
+screen.mainloop()
+```
 
 #### Disegno di un poligono regolare con numero di lati qualsiasi
 _Scrivere l'algoritmo di un programma che, dati il numero dei lati e la lunghezza del lato di un poligono regolare, disegni a video il poligono_.
 Per scrivere l'algoritmo possiamo pensare a risolvere un problema più semplice, ovvero sia quello di disegnare con Turtle Graphics un triangolo equilatero di lato qualsiasi.
 
-{{< insertCode src="https://repl.it/@LucaSguanci/WhirlwindNumbKouprey" >}}
+```Python
+import turtle
+
+# fullscreen the canvas
+screen = turtle.Screen()
+screen.setup(1.0, 1.0)
+
+t = turtle.Turtle()
+
+# lunghezza del lato
+l = int(input("Inserisci la lunghezza del lato: "))
+
+# disegno del triangolo equilatero
+t.forward(l)
+t.left(120)
+t.forward(l)
+t.left(120)
+t.forward(l)
+t.left(120)
+
+# prevent the canvas from closing
+screen.mainloop()
+```
 
 La prima cosa da osservare è il valore dell'angolo di rotazione. Poiché la rotazione è a sinistra, la tartaruga va ruotata di un angolo pari al supplementare dell'angolo interno del triangolo, in questo caso, essendo il triangolo equilatero, l'angolo interno ha ampiezza 60° e il supplementare ha ampiezza pari a 180°-60°=120°.
 Nel caso di un triangolo con un numero qualsiasi _n_ di lati, il valore dell'angolo interno _alfa_ si può calcolare con la formula:
@@ -284,7 +325,30 @@ for x in range(10):
 in questo caso l'istruzione viene ripetuta tante volte quanto è indicato dall'argomento della funzione `range()`, ovvero sia dieci volte.
 
 L'algoritmo può così essere modificato nel seguente modo:
-{{< insertCode src="https://repl.it/@LucaSguanci/InfiniteElementaryIberianbarbel" >}}
+```Python
+import turtle
+
+# fullscreen the canvas
+screen = turtle.Screen()
+screen.setup(1.0, 1.0)
+
+t = turtle.Turtle()
+
+# numero e lunghezza dei lati
+n = int(input("Inserisci il numero dei lati: "))
+l = int(input("Inserisci la lunghezza del lato: "))
+
+# angolo di rotazione: supplementare dell'angolo interno
+beta = 180 - ((1 - 2/n) * 180)
+
+# disegno del poligono: n volte avanti e rotazione
+for x in range(n):
+  t.forward(l)
+  t.left(beta)
+
+# prevent the canvas from closing
+screen.mainloop()
+```
 
 
 ### Criptare un messaggio
