@@ -1,7 +1,0 @@
-{{ define "main" }}
-<section class="lessons">
-	<h1>{{ .Title }}</h1>
-	{{ with .Content }}<div class="content">{{ . }}</div>{{ end }}
-	{{ partial "lesson-list.html" .RegularPagesRecursive }}
-</section>
-{{ end }}
