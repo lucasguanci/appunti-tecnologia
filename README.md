@@ -1,23 +1,52 @@
-Everything is in place. Here's a summary of what changed and why:             
-                                                                           
-** static/css/custom.css (new)                                                   
-Contains only @media print rules. Hugo copies this to public/css/ on the next
-build, and the theme's <link> tag already points to it. Browser Ctrl+P will   
-now hide the sidebar, nav, footer and use print-appropriate font sizes      
-automatically.                                                                
-                                                                              
-** static/css/print.css (new)                                                    
-The same rules without the @media print wrapper — this is what Prince uses as 
-an override stylesheet. Kept in static/ alongside custom.css so both live in  
-the same place.                                                               
-                                                                              
-** html2pdf.py (rewritten)                                                       
-- Accepts the post slug as a command-line argument: ./html2pdf.py rsu         
-- Spins up a temporary http.server on a random free port, serving public/     
-- Prince fetches http://localhost:{port}/post/{slug}/ — all assets (/img/,  
-/css/) resolve naturally via HTTP, no path rewriting needed                   
-- Passes print.css as an additional stylesheet with -s                        
-- No CSS file swapping, no file copying, no .bak files                        
-                                                                              
-You can delete public/css/custom.css.old once you've done a hugo build (it'll 
-be gone from public/ since it was never in static/ to begin with).
+# Lezioni di Tecnologia – Appunti di tecnologia
+
+Appunti e dispense per le lezioni di scienze e tecnologia, scritti soprattutto per la **scuola secondaria di primo grado** (scuola media) ma utilizzabili anche alle superiori o come note generali su temi di tecnologia e scienza.
+
+Sito pubblicato: <https://www.idrovolante.org>
+
+Il sito è generato con [Hugo](https://gohugo.io) e usa il tema [mainroad](https://github.com/vimux/mainroad) (copia locale modificata in `themes/mainroad`, basata sul commit upstream `f5fdd4e`).
+
+## Comandi
+
+```sh
+hugo server              # anteprima locale su http://localhost:1313
+hugo server -D           # anteprima includendo le bozze (draft = true)
+hugo --cleanDestinationDir   # build del sito in public/ (senza bozze)
+./html2pdf.py <slug>     # PDF di una lezione in public/pdf/ (richiede Prince)
+```
+
+`html2pdf.py` serve `public/` su un server HTTP temporaneo e lo passa a [Prince](https://www.princexml.com) con il foglio di stile `static/css/print.css`. Va eseguito dopo una build: ad esempio `./html2pdf.py rsu` crea `public/pdf/appunti-tecnologia-rsu.pdf`.
+
+## Struttura
+
+| Percorso | Contenuto |
+|---|---|
+| `content/post/` | una lezione per file (`<argomento>.md`) |
+| `static/img/` | immagini e video delle lezioni, con nome `<argomento>-<descrizione>.<ext>` |
+| `static/css/` | `custom.css` (regole `@media print` del sito) e `print.css` (per Prince) |
+| `layouts/shortcodes/` | shortcode personalizzati (vedi sotto) |
+| `layouts/partials/` | override di partial del tema (analytics, metadati dei post) |
+| `archetypes/default.md` | modello per `hugo new post/<slug>.md` |
+| `_archive/` | post, immagini e tema non più usati, conservati ma esclusi dalla build |
+| `tmp/` | materiali in lavorazione |
+
+`public/` è l'output della build e non è sotto controllo di versione.
+
+## Convenzioni per le lezioni
+
+- Front matter in TOML (`+++`), con `date`, `draft`, `title`, `categories`, `tags`, `sidebar = false`.
+- Categorie: `classi prime`, `classi seconde`, `classi terze`, `testo semplificato`.
+- Le versioni semplificate (livello A1–A2) hanno il suffisso `--A1A2` nel nome del file (es. `RSU--A1A2.md`) e la categoria `testo semplificato`.
+
+### Shortcode
+
+| Shortcode | Uso |
+|---|---|
+| `{{< insertImg url="file.jpg" align="center" caption="…" ref="…" refUrl="…" >}}` | immagine da `static/img/` con didascalia e credito |
+| `{{< insertVideo filename="nome" >}}` | video da `static/img/nome.webm` / `nome.mp4` (senza estensione) |
+| `{{< insertVideoFromYouTube url="…" >}}` | video YouTube |
+| `{{< insertCode src="https://…" >}}` | codice incorporato in un iframe (es. editor online) |
+| `{{< center >}}…{{< /center >}}` | paragrafo centrato |
+| `{{< align align="right" >}}…{{< /align >}}` | paragrafo con allineamento a scelta |
+| `{{< esempio titolo="…" >}}…{{< /esempio >}}` | box di esempio |
+| `{{< notes text="1" >}}` | richiamo di nota in apice |

@@ -1,6 +1,6 @@
 +++
 date = "2023-03-06T15:16:32+01:00"
-draft = "true"
+draft = true
 title = "Corrente elettrica"
 categories = [ "classi prime", "classi seconde", "classi terze" ]
 tags = [ "elettricità" ]

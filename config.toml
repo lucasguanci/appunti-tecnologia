@@ -1,4 +1,4 @@
-baseURL = "http://www.idrovolante.org/"
+baseURL = "https://www.idrovolante.org/"
 locale = "it-it"
 title = "Lezioni di Tecnologia"
 
@@ -28,7 +28,6 @@ theme = "mainroad"
   googleFontsLink = "https://fonts.googleapis.com/css?family=Open+Sans:400,400i,700" # Load Google Fonts
   highlightColor = "" # Deprecated in favor of .Site.Params.style.vars.highlightColor
   customCSS = ["css/custom.css"] # Include custom CSS files
-  customJS = ["js/custom.js"] # Include custom JS files
 
 [Params.style.vars]
   #highlightColor = "#e22d30" # Override highlight color

@@ -1,8 +1,9 @@
----
-title: "Sostenibilita"
-date: 2020-10-04T05:58:54+02:00
-draft: true
----
++++
+date = "2020-10-04T05:58:54+02:00"
+draft = true
+title = "Sostenibilita"
+
++++
 
 # Inquinamento
 

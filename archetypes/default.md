@@ -1,6 +1,9 @@
----
-title: "{{ replace .Name "-" " " | title }}"
-date: {{ .Date }}
-draft: true
----
++++
+date = "{{ .Date }}"
+draft = true
+title = "{{ replace .Name "-" " " | title }}"
+categories = [ "" ]
+tags = [ "" ]
+sidebar = false
 
++++
