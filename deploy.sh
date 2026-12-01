@@ -34,7 +34,7 @@ for arg in "$@"; do
 done
 
 FTP_USER=$(security find-generic-password -s "$SERVICE" 2>/dev/null \
-  | sed -n 's/^ *"acct"<blob>="\(.*\)"$/\1/p')
+  | sed -n 's/^ *"acct"<blob>="\(.*\)"$/\1/p' || true)
 if [ -z "$FTP_USER" ]; then
   echo "Credenziali non trovate nel Portachiavi (servizio \"$SERVICE\")." >&2
   echo "Salvale con: security add-generic-password -s $SERVICE -a <utente-ftp> -w" >&2
